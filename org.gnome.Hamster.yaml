@@ -1,16 +1,15 @@
----
 app-id: org.gnome.Hamster
 runtime: org.gnome.Platform
-runtime-version: '49'
+runtime-version: '51'
 sdk: org.gnome.Sdk
 command: hamster
 rename-desktop-file: org.gnome.Hamster.GUI.desktop
 rename-icon: org.gnome.Hamster.GUI
 finish-args:
-  - "--share=ipc"
-  - "--socket=wayland"
-  - "--socket=fallback-x11"
-  - "--filesystem=xdg-documents"
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --filesystem=xdg-documents
 modules:
   - shared-modules/intltool/intltool-0.51.json
   - name: python3-dbus-python
@@ -22,6 +21,7 @@ modules:
       - type: file
         url: https://files.pythonhosted.org/packages/b1/5c/ccfc167485806c1936f7d3ba97db6c448d0089c5746ba105b6eb22dba60e/dbus-python-1.2.18.tar.gz
         sha256: 92bdd1e68b45596c833307a5ff4b217ee6929a1502f5341bae28fd120acf7260
+
   - name: python3-pyxdg
     buildsystem: simple
     build-commands:
@@ -31,6 +31,7 @@ modules:
       - type: file
         url: https://files.pythonhosted.org/packages/e5/8d/cf41b66a8110670e3ad03dab9b759704eeed07fa96e90fdc0357b2ba70e2/pyxdg-0.28-py2.py3-none-any.whl
         sha256: bdaf595999a0178ecea4052b7f4195569c1ff4d344567bccdc12dfdf02d545ab
+
   - name: hamster
     buildsystem: simple
     builddir: true
@@ -39,12 +40,12 @@ modules:
       - ./waf configure --prefix=${FLATPAK_DEST}
       - ./waf build
       - ./waf install
+    post-install:
+      - install -Dm644 org.gnome.Hamster.metainfo.xml /app/share/metainfo/
+      - desktop-file-edit  --remove-key=DBusActivatable /app/share/applications/org.gnome.Hamster.GUI.desktop
     sources:
       - type: git
         url: https://github.com/projecthamster/hamster.git
         commit: 81be67e08a6c2a69f2f042df5459dba886cbd7de
       - type: file
         path: org.gnome.Hamster.metainfo.xml
-    post-install:
-      - install -vD --mode 644 org.gnome.Hamster.metainfo.xml ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
-      - desktop-file-edit  --remove-key=DBusActivatable ${FLATPAK_DEST}/share/applications/org.gnome.Hamster.GUI.desktop
