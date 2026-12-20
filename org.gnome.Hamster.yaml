@@ -5,8 +5,10 @@ sdk: org.gnome.Sdk
 command: hamster
 rename-desktop-file: org.gnome.Hamster.GUI.desktop
 rename-icon: org.gnome.Hamster.GUI
+copy-icon: true
 finish-args:
   - --share=ipc
+  - --device=dri
   - --socket=wayland
   - --socket=fallback-x11
   - --filesystem=xdg-documents
@@ -36,7 +38,6 @@ modules:
     buildsystem: simple
     builddir: true
     build-commands:
-      - sed -i '/org.gnome.Hamster.GUI.metainfo.xml/d' data/wscript
       - ./waf configure --prefix=${FLATPAK_DEST}
       - ./waf build
       - ./waf install
@@ -46,6 +47,6 @@ modules:
     sources:
       - type: git
         url: https://github.com/projecthamster/hamster.git
-        commit: 81be67e08a6c2a69f2f042df5459dba886cbd7de
+        commit: 6a7f77e5642eb09819bfb9019b98f07c7551f790
       - type: file
         path: org.gnome.Hamster.metainfo.xml
